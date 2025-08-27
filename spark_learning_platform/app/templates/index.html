@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Spark Institute{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-data-blue via-data-purple to-data-teal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Master <span class="text-yellow-300">Data Science</span> & Applied Statistics
+                </h1>
+                <p class="text-xl mb-8 text-gray-100">
+                    Join thousands of students advancing their careers with our comprehensive data science programs, hands-on projects, and industry mentorship.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="{{ url_for('course_catalog') }}" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold text-center">
+                        <i class="fas fa-rocket mr-2"></i>Explore Courses
+                    </a>
+                    <a href="#" class="bg-white text-data-blue px-8 py-4 rounded-lg text-lg font-semibold text-center hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-play-circle mr-2"></i>Watch Demo
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="float-animation">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-2xl">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white/20 rounded-lg p-4 text-center">
+                                <i class="fas fa-chart-line text-3xl mb-2"></i>
+                                <p class="text-sm">Data Analysis</p>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-4 text-center">
+                                <i class="fas fa-brain text-3xl mb-2"></i>
+                                <p class="text-sm">Machine Learning</p>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-4 text-center">
+                                <i class="fas fa-database text-3xl mb-2"></i>
+                                <p class="text-sm">Big Data</p>
+                            </div>
+                            <div class="bg-white/20 rounded-lg p-4 text-center">
+                                <i class="fas fa-calculator text-3xl mb-2"></i>
+                                <p class="text-sm">Statistics</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm">Course Progress</span>
+                                <span class="text-sm font-bold">75%</span>
+                            </div>
+                            <div class="w-full bg-white/30 rounded-full h-2">
+                                <div class="bg-yellow-300 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#F8FAFC"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-data-dark mb-4">Why Choose Spark Institute?</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                We provide a comprehensive learning experience that combines theoretical knowledge with practical application.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="data-card bg-white rounded-xl p-8 text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-data-blue to-data-teal rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-laptop-code text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-data-dark mb-4">Interactive Learning</h3>
+                <p class="text-gray-600 mb-4">
+                    Hands-on coding environments, Jupyter notebooks, and real-world datasets to practice your skills.
+                </p>
+                <a href="#" class="text-data-blue font-medium hover:text-data-teal">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="data-card bg-white rounded-xl p-8 text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-data-purple to-data-teal rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-user-tie text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-data-dark mb-4">Expert Mentorship</h3>
+                <p class="text-gray-600 mb-4">
+                    Learn from industry experts and get personalized guidance throughout your learning journey.
+                </p>
+                <a href="#" class="text-data-blue font-medium hover:text-data-teal">
+                    Meet Mentors <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="data-card bg-white rounded-xl p-8 text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-data-blue to-data-purple rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-certificate text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-data-dark mb-4">Industry Recognition</h3>
+                <p class="text-gray-600 mb-4">
+                    Earn certificates recognized by top companies and boost your career prospects.
+                </p>
+                <a href="#" class="text-data-blue font-medium hover:text-data-teal">
+                    View Certifications <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-data-dark mb-4">Our Programs</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Comprehensive programs designed to make you job-ready in the data science industry.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="data-card bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-data-blue rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-data-dark">Data Science</h3>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Master Python, statistics, and machine learning to extract insights from data.
+                </p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Python & R Programming
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Statistical Analysis
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Machine Learning
+                    </li>
+                </ul>
+                <a href="{{ url_for('course_catalog') }}" class="btn-primary text-white px-6 py-3 rounded-lg text-center block">
+                    Explore Program
+                </a>
+            </div>
+            
+            <div class="data-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-data-purple rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-data-dark">Machine Learning</h3>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Deep dive into algorithms, neural networks, and AI applications.
+                </p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Deep Learning
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Neural Networks
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Computer Vision
+                    </li>
+                </ul>
+                <a href="{{ url_for('course_catalog') }}" class="btn-primary text-white px-6 py-3 rounded-lg text-center block">
+                    Explore Program
+                </a>
+            </div>
+            
+            <div class="data-card bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-data-teal rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-database text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-data-dark">Big Data Analytics</h3>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Learn to process and analyze massive datasets using modern tools.
+                </p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Hadoop & Spark
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Data Engineering
+                    </li>
+                    <li class="flex items-center text-sm text-gray-600">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Cloud Platforms
+                    </li>
+                </ul>
+                <a href="{{ url_for('course_catalog') }}" class="btn-primary text-white px-6 py-3 rounded-lg text-center block">
+                    Explore Program
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 bg-gradient-to-r from-data-blue to-data-teal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl md:text-5xl font-bold mb-2">10,000+</div>
+                <div class="text-lg">Students</div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-bold mb-2">500+</div>
+                <div class="text-lg">Expert Mentors</div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-bold mb-2">95%</div>
+                <div class="text-lg">Success Rate</div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-bold mb-2">50+</div>
+                <div class="text-lg">Industry Partners</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold text-data-dark mb-6">Ready to Start Your Data Science Journey?</h2>
+        <p class="text-xl text-gray-600 mb-8">
+            Join thousands of students who have transformed their careers with our programs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('course_catalog') }}" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold">
+                <i class="fas fa-graduation-cap mr-2"></i>Explore Courses
+            </a>
+            <a href="#" class="bg-white text-data-blue border-2 border-data-blue px-8 py-4 rounded-lg text-lg font-semibold hover:bg-data-blue hover:text-white transition-colors">
+                <i class="fas fa-phone mr-2"></i>Talk to Advisor
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

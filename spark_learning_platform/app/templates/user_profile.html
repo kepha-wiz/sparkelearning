@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-4">
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="p-6">
+            <div class="flex items-center mb-6">
+                <div class="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center mr-6">
+                    <span class="text-3xl font-bold text-gray-600">{{ user.username[0]|upper }}</span>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold">{{ user.username }}</h1>
+                    <p class="text-gray-600">{{ user.role|title }}</p>
+                    {% if user.bio %}
+                    <p class="text-gray-700 mt-2">{{ user.bio }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if user.skills %}
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-3">Skills</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for skill in user.skills|from_json %}
+                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if user.linkedin or user.github %}
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-3">Links</h2>
+                <div class="flex gap-4">
+                    {% if user.linkedin %}
+                    <a href="{{ user.linkedin }}" target="_blank" class="text-blue-600 hover:underline">LinkedIn</a>
+                    {% endif %}
+                    {% if user.github %}
+                    <a href="{{ user.github }}" target="_blank" class="text-blue-600 hover:underline">GitHub</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if courses %}
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-3">Courses</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for course in courses %}
+                    <div class="border rounded-lg p-4">
+                        <h3 class="font-medium">{{ course.title }}</h3>
+                        <a href="{{ url_for('course_detail', course_id=course.id) }}" 
+                           class="text-blue-600 hover:underline">View Course</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if mentorships %}
+            <div>
+                <h2 class="text-xl font-semibold mb-3">Mentorships</h2>
+                <div class="space-y-3">
+                    {% for mentorship in mentorships %}
+                    <div class="border rounded-lg p-4">
+                        {% if user.role == 'mentor' %}
+                        <p><strong>Mentee:</strong> {{ mentorship.mentee.username }}</p>
+                        {% else %}
+                        <p><strong>Mentor:</strong> {{ mentorship.mentor.username }}</p>
+                        {% endif %}
+                        <p><strong>Status:</strong> {{ mentorship.status|title }}</p>
+                        <p><strong>Started:</strong> {{ mentorship.created_at.strftime('%Y-%m-%d') }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if current_user.id != user.id and user.role == 'mentor' %}
+            <div class="mt-6">
+                <form action="{{ url_for('request_mentor', mentor_id=user.id) }}" method="post">
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        Request Mentorship
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.title }} - Spark Institute{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="bg-gradient-to-r from-data-blue to-data-teal text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex mb-4 text-sm" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{{ url_for('course_detail', course_id=course.id) }}" 
+                       class="text-blue-200 hover:text-white">
+                        <i class="fas fa-arrow-left mr-2"></i>{{ course.title }}
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500">{{ module.title }}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl font-bold mb-4">{{ module.title }}</h1>
+                <div class="flex items-center gap-4 mb-4">
+                    {% if module.content_type == 'jupyter' %}
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fas fa-code mr-2"></i>Jupyter Notebook
+                    </span>
+                    {% elif module.content_type == 'r_shiny' %}
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fas fa-chart-bar mr-2"></i>R Shiny App
+                    </span>
+                    {% elif module.content_type == 'video' %}
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fas fa-play-circle mr-2"></i>Video Lesson
+                    </span>
+                    {% endif %}
+                    
+                    <span class="text-blue-100">
+                        <i class="fas fa-clock mr-2"></i>2 hours
+                    </span>
+                </div>
+                <p class="text-xl text-blue-100">{{ module.description }}</p>
+            </div>
+            
+            <div class="hidden md:block">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="text-center">
+                        <p class="text-white mb-2">Module Progress</p>
+                        <div class="w-32 bg-white/30 rounded-full h-3 mx-auto mb-2">
+                            <div class="bg-yellow-300 h-3 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <p class="text-white font-bold">45% Complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Module Content -->
+<div class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    {% if module.content_type == 'jupyter' %}
+                    <div class="p-6">
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="h-5 w-5 text-blue-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-blue-700">
+                                        This module contains a Jupyter Notebook. You can run and edit the code directly in your browser.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold mb-3">Interactive Notebook</h2>
+                            <div class="bg-gray-900 rounded-lg p-4 h-96">
+                                <iframe src="{{ module.content_url }}" class="w-full h-full" frameborder="0"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-4">
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Download Notebook
+                                </button>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-share mr-2"></i>Share
+                                </button>
+                            </div>
+                            <button class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">
+                                <i class="fas fa-play mr-2"></i>Run Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {% elif module.content_type == 'r_shiny' %}
+                    <div class="p-6">
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="h-5 w-5 text-green-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-green-700">
+                                        This module contains an R Shiny application. You can interact with the data visualizations and models.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold mb-3">Interactive Application</h2>
+                            <div class="bg-gray-100 rounded-lg p-4 h-96">
+                                <iframe src="{{ module.content_url }}" class="w-full h-full" frameborder="0"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-4">
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Download App
+                                </button>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-share mr-2"></i>Share
+                                </button>
+                            </div>
+                            <button class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">
+                                <i class="fas fa-play mr-2"></i>Launch App
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {% elif module.content_type == 'video' %}
+                    <div class="p-6">
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="h-5 w-5 text-red-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-red-700">
+                                        This module contains a video lesson. You can watch it directly in your browser.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold mb-3">Video Lesson</h2>
+                            <div class="bg-black rounded-lg p-4 aspect-video">
+                                <video controls class="w-full h-full" poster="https://via.placeholder.com/800x450">
+                                    <source src="{{ module.content_url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <span class="text-sm text-gray-500">
+                                    <i class="fas fa-clock mr-1"></i>45:32
+                                </span>
+                                <div class="flex items-center space-x-2">
+                                    <button class="text-gray-500 hover:text-gray-700">
+                                        <i class="fas fa-backward"></i>
+                                    </button>
+                                    <button class="text-gray-500 hover:text-gray-700">
+                                        <i class="fas fa-forward"></i>
+                                    </button>
+                                    <button class="text-gray-500 hover:text-gray-700">
+                                        <i class="fas fa-cog"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex space-x-4">
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Download
+                                </button>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-closed-captioning mr-2"></i>Transcript
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% elif module.content_type == 'text' %}
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold mb-3">Content</h2>
+                            <div class="prose max-w-none">
+                                {{ module.content_url|safe }}
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-4">
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-print mr-2"></i>Print
+                                </button>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Download PDF
+                                </button>
+                            </div>
+                            <button class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">
+                                <i class="fas fa-check mr-2"></i>Mark Complete
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Module Navigation -->
+                <div class="bg-white rounded-xl shadow-sm mt-6 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Module Navigation</h3>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <button class="flex items-center text-data-blue hover:text-data-teal font-medium">
+                            <i class="fas fa-chevron-left mr-2"></i>
+                            Previous Module
+                        </button>
+                        
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-500">Module {{ module.order }} of 10</span>
+                            <div class="w-32 bg-gray-200 rounded-full h-2">
+                                <div class="bg-data-blue h-2 rounded-full" style="width: {{ module.order * 10 }}%"></div>
+                            </div>
+                        </div>
+                        
+                        <button class="flex items-center text-data-blue hover:text-data-teal font-medium">
+                            Next Module
+                            <i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-10 gap-2">
+                        {% for i in range(1, 11) %}
+                        <button class="h-2 rounded {% if i == module.order %}bg-indigo-600{% else %}bg-gray-200{% endif %} transition-colors"></button>                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Module Overview -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Module Overview</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">What You'll Learn</h4>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Core concepts and fundamentals</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Practical applications and examples</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Best practices and techniques</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Prerequisites</h4>
+                            <p class="text-sm text-gray-600">Basic understanding of programming concepts</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Time Commitment</h4>
+                            <p class="text-sm text-gray-600">2 hours of interactive learning</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add this section to module_detail.html -->
+{% if current_user.is_authenticated and (current_user.id == course.instructor_id or current_user.role == 'admin') %}
+<div class="flex space-x-3 mb-6">
+    <a href="{{ url_for('edit_module', module_id=module.id) }}" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Edit Module
+    </a>
+    <form action="{{ url_for('delete_module', module_id=module.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this module? This action cannot be undone.');">       <button type="submit" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Delete Module
+        </button>
+    </form>
+</div>
+{% endif %}
+<!-- Add this section to show edit/delete buttons only to instructors and admins -->
+{% if current_user.is_authenticated and (current_user.id == course.instructor_id or current_user.role == 'admin') %}
+<div class="flex space-x-3 mb-6">
+    <a href="{{ url_for('edit_module', module_id=module.id) }}" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Edit Module
+    </a>
+    <form action="{{ url_for('delete_module', module_id=module.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this module? This action cannot be undone.');">
+        <button type="submit" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Delete Module
+        </button>
+    </form>
+</div>
+{% endif %}
+<!-- Add this section to display code content -->
+{% if module.code_content %}
+<div class="bg-white rounded-xl shadow-md p-6 mb-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">Code</h2>
+    <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <div class="bg-gray-900 text-gray-100 p-4">
+            <pre><code>{{ module.code_content }}</code></pre>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Add this section to display uploaded files -->
+{% if module.file_path %}
+<div class="bg-white rounded-xl shadow-md p-6 mb-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">Files</h2>
+    <div class="border border-gray-200 rounded-lg p-4">
+        <a href="{{ url_for('static', filename=module.file_path.split('static/')[-1]) }}" class="text-indigo-600 hover:text-indigo-800" download>
+            <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+            </svg>
+            Download Module File
+        </a>
+    </div>
+</div>
+{% endif %}
+                <!-- Resources -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Resources</h3>
+                    
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file-pdf text-blue-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-900">Module Notes</p>
+                                <p class="text-xs text-gray-500">PDF</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-code text-green-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-900">Code Examples</p>
+                                <p class="text-xs text-gray-500">GitHub</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-database text-purple-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-900">Datasets</p>
+                                <p class="text-xs text-gray-500">CSV</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Discussion -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Discussion</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-gray-900">Having trouble with the exercises?</h4>
+                                <span class="text-xs text-gray-500">2 hours ago</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Check out the additional resources or ask in the course forum.</p>
+                            <div class="flex items-center text-xs text-gray-500">
+                                <img src="https://via.placeholder.com/24" alt="User" class="w-6 h-6 rounded-full mr-2">
+                                <span>John Doe</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-gray-900">Great module!</h4>
+                                <span class="text-xs text-gray-500">1 day ago</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">The examples were really helpful in understanding the concepts.</p>
+                            <div class="flex items-center text-xs text-gray-500">
+                                <img src="https://via.placeholder.com/24" alt="User" class="w-6 h-6 rounded-full mr-2">
+                                <span>Jane Smith</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Start New Discussion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

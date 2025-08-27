@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Course Catalog - Spark Institute{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="bg-gradient-to-r from-data-blue to-data-teal text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Course Catalog</h1>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                Explore our comprehensive range of data science and statistics courses designed for all skill levels.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<div class="bg-white shadow-sm sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center">
+                <i class="fas fa-filter text-data-blue mr-2"></i>
+                <span class="font-medium text-gray-700">Filter by:</span>
+            </div>
+            <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-data-blue">
+                <option>All Categories</option>
+                <option>Data Science</option>
+                <option>Machine Learning</option>
+                <option>Statistics</option>
+                <option>Big Data</option>
+            </select>
+            <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-data-blue">
+                <option>All Levels</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+            <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-data-blue">
+                <option>Sort by: Newest</option>
+                <option>Sort by: Popular</option>
+                <option>Sort by: Rating</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Courses Grid -->
+<div class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for course in courses %}
+            <div class="data-card bg-white rounded-xl overflow-hidden shadow-lg">
+                <div class="relative">
+                    <div class="h-48 bg-gradient-to-br from-data-blue to-data-teal flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-6xl opacity-50"></i>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-white/90 backdrop-blur-sm text-data-blue px-3 py-1 rounded-full text-sm font-medium">
+                            {{ course.certification_path or 'Certificate' }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-gray-600 font-medium">{{ course.instructor.username[0]|upper }}</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Instructor</p>
+                            <p class="font-medium text-gray-900">{{ course.instructor.username }}</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ course.title }}</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">{{ course.description }}</p>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>12 weeks</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-signal mr-1"></i>
+                            <span>Intermediate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-500">(4.5)</span>
+                        </div>
+                        <a href="{{ url_for('course_detail', course_id=course.id) }}" 
+                           class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Can't Find What You're Looking For?</h2>
+        <p class="text-lg text-gray-600 mb-8">
+            We're constantly adding new courses. Contact us to suggest a topic or get personalized recommendations.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#" class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                <i class="fas fa-envelope mr-2"></i>Contact Us
+            </a>
+            <a href="#" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                <i class="fas fa-calendar mr-2"></i>Schedule a Call
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

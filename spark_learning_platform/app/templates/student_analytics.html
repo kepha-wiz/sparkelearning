@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+
+{% block title %}My Analytics - Spark Institute{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="bg-gradient-to-r from-data-blue to-data-teal text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">My Learning Analytics</h1>
+                <p class="text-blue-100">Track your progress and performance</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                    <span class="text-white text-2xl font-bold">{{ current_user.username[0]|upper }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Content -->
+<div class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Overview Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-book text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Courses Enrolled</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ analytics_data|length }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Avg. Completion</p>
+                        <p class="text-2xl font-bold text-gray-900">
+                            {{ (analytics_data|sum(attribute='module_completion') / analytics_data|length)|round(1) }}%
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-flask text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Labs Completed</p>
+                        <p class="text-2xl font-bold text-gray-900">
+                            {{ (analytics_data|sum(attribute='lab_completion') / analytics_data|length)|round(1) }}%
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-star text-teal-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Avg. Score</p>
+                        <p class="text-2xl font-bold text-gray-900">
+                            {{ (analytics_data|sum(attribute='assessment_scores') / analytics_data|length)|round(1) }}%
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Course Progress Table -->
+        <div class="bg-white rounded-xl shadow-sm">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                    <i class="fas fa-chart-line text-data-blue mr-3"></i>
+                    Course Progress
+                </h2>
+            </div>
+            
+            <div class="p-6">
+                {% if analytics_data %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Module Completion</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lab Completion</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assignment Scores</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Accessed</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for data in analytics_data %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <a href="{{ url_for('course_detail', course_id=data.course.id) }}" 
+                                       class="text-sm font-medium text-data-blue hover:text-data-teal">
+                                        {{ data.course.title }}
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-data-blue h-2 rounded-full" style="width: {{ data.module_completion }}%"></div>
+                                        </div>
+                                        <span class="text-sm text-gray-900">{{ data.module_completion }}%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-data-teal h-2 rounded-full" style="width: {{ data.lab_completion }}%"></div>
+                                        </div>
+                                        <span class="text-sm text-gray-900">{{ data.lab_completion }}%</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                          {% if data.assessment_scores >= 80 %}bg-green-100 text-green-800
+                                          {% elif data.assessment_scores >= 60 %}bg-yellow-100 text-yellow-800
+                                          {% else %}bg-red-100 text-red-800{% endif %}">
+                                        {{ data.assessment_scores }}%
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {% if data.last_accessed %}
+                                    {{ data.last_accessed.strftime('%Y-%m-%d') }}
+                                    {% else %}
+                                    Never
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <i class="fas fa-chart-line text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500 mb-4">No analytics data available.</p>
+                    <a href="{{ url_for('course_catalog') }}" 
+                       class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                        <i class="fas fa-search mr-2"></i>Browse Courses
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Progress Charts -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            <!-- Module Completion Chart -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Module Completion Progress</h3>
+                <div class="space-y-3">
+                    {% for data in analytics_data %}
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">{{ data.course.title[:30] }}...</span>
+                            <span class="text-gray-900 font-medium">{{ data.module_completion }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-data-blue to-data-teal h-3 rounded-full transition-all duration-500" 
+                                 style="width: {{ data.module_completion }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Skills Assessment -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Skills Assessment</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Python Programming</span>
+                            <span class="text-gray-900 font-medium">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-blue-500 h-3 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Data Analysis</span>
+                            <span class="text-gray-900 font-medium">78%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Machine Learning</span>
+                            <span class="text-gray-900 font-medium">65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-700">Data Visualization</span>
+                            <span class="text-gray-900 font-medium">72%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-teal-500 h-3 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recommendations -->
+        <div class="bg-white rounded-xl shadow-sm mt-8">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                    Recommendations
+                </h2>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-book text-blue-600"></i>
+                            </div>
+                            <h3 class="font-medium text-gray-900">Focus on Python Basics</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Your Python programming scores could improve. We recommend revisiting the Python fundamentals module.
+                        </p>
+                        <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                            View Resources <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-flask text-green-600"></i>
+                            </div>
+                            <h3 class="font-medium text-gray-900">Complete More Labs</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Hands-on practice is key to mastering data science. Try completing more virtual labs.
+                        </p>
+                        <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                            Browse Labs <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-users text-purple-600"></i>
+                            </div>
+                            <h3 class="font-medium text-gray-900">Join Study Groups</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Collaborative learning can help you understand complex concepts better.
+                        </p>
+                        <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                            Find Groups <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-user-tie text-teal-600"></i>
+                            </div>
+                            <h3 class="font-medium text-gray-900">Get a Mentor</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Personalized guidance can accelerate your learning journey significantly.
+                        </p>
+                        <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                            Find Mentor <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-6">Instructor Analytics</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Total Courses</h3>
+            <div class="text-3xl font-bold text-blue-600">{{ course_data|length }}</div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Total Enrollments</h3>
+            <div class="text-3xl font-bold text-green-600">{{ course_data|sum(attribute='enrollments') }}</div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Avg. Module Completion</h3>
+            <div class="text-3xl font-bold text-purple-600">
+                {{ (course_data|sum(attribute='avg_module_completion') / course_data|length)|round(1) }}%
+            </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Avg. Assignment Scores</h3>
+            <div class="text-3xl font-bold text-orange-600">
+                {{ (course_data|sum(attribute='avg_assignment_scores') / course_data|length)|round(1) }}%
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="p-6">
+            <h2 class="text-xl font-semibold mb-4">Course Performance</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Enrollments</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Module Completion</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lab Completion</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assignment Scores</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for data in course_data %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <a href="{{ url_for('course_detail', course_id=data.course.id) }}" 
+                                   class="text-blue-600 hover:underline">{{ data.course.title }}</a>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">{{ data.enrollments }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: {{ data.avg_module_completion }}%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">{{ data.avg_module_completion|round(1) }}%</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-green-600 h-2.5 rounded-full" style="width: {{ data.avg_lab_completion }}%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">{{ data.avg_lab_completion|round(1) }}%</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                      {% if data.avg_assignment_scores >= 80 %}bg-green-100 text-green-800
+                                      {% elif data.avg_assignment_scores >= 60 %}bg-yellow-100 text-yellow-800
+                                      {% else %}bg-red-100 text-red-800{% endif %}">
+                                    {{ data.avg_assignment_scores|round(1) }}%
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

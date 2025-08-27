@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<!-- Include CodeMirror for code editing -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/r/r.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Create New Module</h1>
+    
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-4">
+                {{ form.title.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.title(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline") }}
+                {% if form.title.errors %}
+                    <div class="text-red-500 text-xs italic mt-1">
+                        {% for error in form.title.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.module_type.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.module_type(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline") }}
+                {% if form.module_type.errors %}
+                    <div class="text-red-500 text-xs italic mt-1">
+                        {% for error in form.module_type.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.content.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                {{ form.content(class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-32") }}
+                {% if form.content.errors %}
+                    <div class="text-red-500 text-xs italic mt-1">
+                        {% for error in form.content.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.code_content.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                <div id="code-editor" class="border rounded-md"></div>
+                {{ form.code_content(style="display:none;") }}
+                {% if form.code_content.errors %}
+                    <div class="text-red-500 text-xs italic mt-1">
+                        {% for error in form.code_content.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4">
+                {{ form.code_file.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+                <div class="flex items-center">
+                    <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <svg class="w-8 h-8 mb-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500">Python, Jupyter, or R files</p>
+                        </div>
+                        <input id="code_file" name="code_file" type="file" class="hidden" />
+                    </label>
+                </div>
+                {% if form.code_file.errors %}
+                    <div class="text-red-500 text-xs italic mt-1">
+                        {% for error in form.code_file.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="flex items-center justify-between">
+                {{ form.submit(class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline") }}
+                <a href="{{ url_for('course_detail', course_id=course.id) }}" class="inline-block align-baseline font-bold text-sm text-gray-600 hover:text-gray-800">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize CodeMirror
+    const editor = CodeMirror(document.getElementById('code-editor'), {
+        value: document.getElementById('code_content').value,
+        mode: 'python',
+        theme: 'monokai',
+        lineNumbers: true,
+        indentUnit: 4,
+        lineWrapping: true
+    });
+    
+    // Update the hidden field when the editor content changes
+    editor.on('change', function() {
+        document.getElementById('code_content').value = editor.getValue();
+    });
+    
+    // Update the mode based on module type selection
+    const moduleTypeSelect = document.querySelector('select[name="module_type"]');
+    moduleTypeSelect.addEventListener('change', function() {
+        const mode = this.value === 'shiny' ? 'r' : 'python';
+        editor.setOption('mode', mode);
+    });
+});
+</script>
+{% endblock %}

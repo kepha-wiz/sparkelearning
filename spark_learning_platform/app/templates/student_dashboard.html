@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Spark Institute{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="bg-gradient-to-r from-data-blue to-data-teal text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Welcome back, {{ current_user.username }}!</h1>
+                <p class="text-blue-100">Continue your data science journey</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                    <span class="text-white text-2xl font-bold">{{ current_user.username[0]|upper }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Content -->
+<div class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-graduation-cap text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Enrolled Courses</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ enrolled_courses|length }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Completed</p>
+                        <p class="text-2xl font-bold text-gray-900">3</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-certificate text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Certificates</p>
+                        <p class="text-2xl font-bold text-gray-900">2</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-teal-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Progress</p>
+                        <p class="text-2xl font-bold text-gray-900">75%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- My Courses -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                                <i class="fas fa-book text-data-blue mr-3"></i>
+                                My Courses
+                            </h2>
+                            <a href="{{ url_for('course_catalog') }}" class="text-data-blue hover:text-data-teal font-medium">
+                                Browse More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        {% if enrolled_courses %}
+                        <div class="space-y-4">
+                            {% for item in enrolled_courses %}
+                            <div class="data-card border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-data-blue to-data-teal rounded-lg flex items-center justify-center mr-4">
+                                            <i class="fas fa-chart-line text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900">{{ item.course.title }}</h3>
+                                            <p class="text-sm text-gray-500">Enrolled: {{ item.enrolled_at.strftime('%Y-%m-%d') }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="text-right">
+                                            <div class="w-24 bg-gray-200 rounded-full h-2 mb-1">
+                                                <div class="bg-data-blue h-2 rounded-full" style="width: 75%"></div>
+                                            </div>
+                                            <p class="text-xs text-gray-500">75% Complete</p>
+                                        </div>
+                                        <a href="{{ url_for('course_detail', course_id=item.course.id) }}" 
+                                           class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium">
+                                            Continue
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-12">
+                            <i class="fas fa-book-open text-6xl text-gray-300 mb-4"></i>
+                            <p class="text-gray-500 mb-4">You haven't enrolled in any courses yet.</p>
+                            <a href="{{ url_for('course_catalog') }}" 
+                               class="btn-primary text-white px-6 py-3 rounded-lg font-medium">
+                                <i class="fas fa-search mr-2"></i>Browse Courses
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm mt-8">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-history text-data-teal mr-3"></i>
+                            Recent Activity
+                        </h2>
+                    </div>
+                    
+                    <div class="p-6">
+                        {% if recent_threads %}
+                        <div class="space-y-4">
+                            {% for thread in recent_threads %}
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-comment text-gray-500"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">
+                                        You posted in
+                                        <a href="{{ url_for('thread_detail', thread_id=thread.id) }}" 
+                                           class="text-data-blue hover:text-data-teal font-medium">
+                                            {{ thread.title }}
+                                        </a>
+                                    </p>
+                                    <p class="text-xs text-gray-500">{{ thread.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-gray-500 text-center py-4">No recent activity.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="space-y-8">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-bolt text-yellow-500 mr-3"></i>
+                            Quick Actions
+                        </h2>
+                    </div>
+                    
+                    <div class="p-6 space-y-3">
+                        <a href="{{ url_for('course_catalog') }}" 
+                           class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-search text-blue-600"></i>
+                            </div>
+                            <span class="font-medium text-gray-900">Browse Courses</span>
+                        </a>
+                        
+                        <a href="{{ url_for('career_resources') }}" 
+                           class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-briefcase text-green-600"></i>
+                            </div>
+                            <span class="font-medium text-gray-900">Career Resources</span>
+                        </a>
+                        
+                        <a href="{{ url_for('learning_analytics') }}" 
+                           class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-chart-bar text-purple-600"></i>
+                            </div>
+                            <span class="font-medium text-gray-900">My Analytics</span>
+                        </a>
+                        
+                        <a href="#" 
+                           class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-user-tie text-teal-600"></i>
+                            </div>
+                            <span class="font-medium text-gray-900">Find Mentor</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Deadlines -->
+                <div class="bg-white rounded-xl shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-calendar-alt text-red-500 mr-3"></i>
+                            Upcoming Deadlines
+                        </h2>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Python Assignment</p>
+                                    <p class="text-sm text-gray-500">Data Science Fundamentals</p>
+                                </div>
+                                <span class="text-sm text-red-600 font-medium">2 days</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Quiz #3</p>
+                                    <p class="text-sm text-gray-500">Machine Learning Basics</p>
+                                </div>
+                                <span class="text-sm text-yellow-600 font-medium">5 days</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Capstone Project</p>
+                                    <p class="text-sm text-gray-500">Advanced ML</p>
+                                </div>
+                                <span class="text-sm text-blue-600 font-medium">2 weeks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommended Courses -->
+                <div class="bg-white rounded-xl shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                            Recommended for You
+                        </h2>
+                    </div>
+                    
+                    <div class="p-6 space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h3 class="font-medium text-gray-900 mb-2">Deep Learning Specialization</h3>
+                            <p class="text-sm text-gray-600 mb-3">Master neural networks and deep learning algorithms</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                    <span>4.8 (2.3k reviews)</span>
+                                </div>
+                                <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                                    View <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <h3 class="font-medium text-gray-900 mb-2">Data Visualization</h3>
+                            <p class="text-sm text-gray-600 mb-3">Create compelling visual stories with data</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                    <span>4.7 (1.8k reviews)</span>
+                                </div>
+                                <a href="#" class="text-data-blue hover:text-data-teal text-sm font-medium">
+                                    View <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

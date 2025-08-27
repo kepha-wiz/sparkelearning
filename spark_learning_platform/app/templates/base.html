@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Spark Institute - Data Science & Applied Statistics{% endblock %}</title>
+    <meta name="description" content="Spark Institute of Data Science and Applied Statistics - Learn data science, machine learning, and analytics with hands-on projects and expert mentorship">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'data-blue': '#1e40af',
+                        'data-teal': '#0d9488',
+                        'data-purple': '#7e22ce',
+                        'data-dark': '#1e293b',
+                        'data-light': '#f8fafc',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Gradient backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .data-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #0d9488 100%);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Card hover effects */
+        .data-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .data-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #1e40af;
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.4);
+        }
+        
+        /* Navigation styles */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #0d9488;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-data-blue to-data-teal rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <a href="/" class="text-2xl font-bold bg-gradient-to-r from-data-blue to-data-teal bg-clip-text text-transparent">
+                            Spark Institute
+                        </a>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="{{ url_for('course_catalog') }}" class="nav-link text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-graduation-cap mr-2"></i>Courses
+                            </a>
+                            <a href="{{ url_for('career_resources') }}" class="nav-link text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-briefcase mr-2"></i>Career Resources
+                            </a>
+                            <a href="{{ url_for('course_catalog') }}" class="nav-link text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-flask mr-2"></i>Labs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    {% if current_user.is_anonymous %}
+                    <a href="/login" class="text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                    <a href="/register" class="ml-4 btn-primary text-white px-4 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-user-plus mr-2"></i>Register
+                    </a>
+                    {% else %}
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <div class="flex items-center text-sm text-gray-700">
+                                <div class="w-8 h-8 bg-gradient-to-br from-data-purple to-data-teal rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-white font-medium">{{ current_user.username[0]|upper }}</span>
+                                </div>
+                                <span class="hidden md:block">{{ current_user.username }}</span>
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="hidden md:block">
+                            {% if current_user.role == 'instructor' %}
+                            <a href="/instructor/dashboard" class="text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                            </a>
+                            {% elif current_user.role == 'admin' %}
+                            <a href="/admin/dashboard" class="text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-cog mr-2"></i>Admin
+                            </a>
+                            {% elif current_user.role == 'student' %}
+                            <a href="/analytics" class="text-gray-700 hover:text-data-blue px-3 py-2 text-sm font-medium">
+                                <i class="fas fa-chart-bar mr-2"></i>My Analytics
+                            </a>
+                            {% endif %}
+                        </div>
+                        <a href="/logout" class="text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- Add this to your navigation section -->
+{% if current_user.is_authenticated and (current_user.role == 'instructor' or current_user.role == 'admin') %}
+<div class="relative">
+    <button class="flex items-center text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">
+        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        Instructor Tools
+    </button>
+    <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 hidden group-hover:block">
+        <a href="{{ url_for('create_course') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Create Course</a>
+        <a href="{{ url_for('instructor_dashboard') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Courses</a>
+    </div>
+</div>
+{% endif %}
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="fixed top-20 right-4 z-50 space-y-2">
+        {% for message in messages %}
+        <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-lg shadow-lg max-w-md animate-pulse">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-info-circle text-blue-500"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium">{{ message }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-data-dark text-white mt-20">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-data-blue to-data-teal rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Spark Institute</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        Empowering the next generation of data scientists and statisticians with cutting-edge education and hands-on experience.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('course_catalog') }}" class="text-gray-300 hover:text-white">Courses</a></li>
+                        <li><a href="{{ url_for('career_resources') }}" class="text-gray-300 hover:text-white">Career Resources</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Programs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Data Science</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Machine Learning</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Statistics</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Big Data</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p class="text-gray-300">&copy; 2025 Spark Institute. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Auto-hide flash messages
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.animate-pulse');
+            messages.forEach(msg => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
